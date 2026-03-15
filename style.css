@@ -1,0 +1,227 @@
+body {
+  font-family: Arial, sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 20px 10px 40px;
+  background-image: url("bg.jpg");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  min-height: 100vh;
+  width: 100%;
+  background-attachment: fixed;
+  color: #7960c7;
+  box-sizing: border-box;
+}
+
+#game {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(80px, 1fr));
+  gap: 10px;
+  justify-content: center;
+  justify-items: center;
+  align-items: center;
+  margin: 20px auto;
+  max-width: 340px;
+  position: relative;
+  margin-top: 20px;
+}
+
+.hole {
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle at 55% 55%,
+    #140a05 0%,
+    #2a1207 18%,
+    #422012 28%,
+    #76522f 42%,
+    #b78b59 52%,
+    #c29d70 58%,
+    #9c6e3d 66%,
+    #6d3112 100%
+  );
+  border-radius: 50%;
+  position: relative;
+  box-shadow:
+    inset 0 0 0 8px rgba(255, 255, 255, 0.28),
+    inset -6px -6px 12px rgba(0, 0, 0, 0.3),
+    0 3px 7px rgba(0, 0, 0, 0.27);
+  overflow: hidden; /* ensures mole pops out cleanly */
+}
+
+.mole-img {
+  width: 80px;
+  height: 80px;
+  position: absolute;
+  bottom: -80px; /* start hidden below hole */
+  left: 10px;
+  cursor: pointer;
+  animation: pop 0.3s forwards; /* pop-up animation */
+}
+
+button {
+  background-color: #4c74b9;
+  color: white;
+  padding: 10px 20px;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4580a0;
+  box-shadow: 0 5px 10px rgba(0, 0, 0, 0.2);
+}
+
+#score {
+  background-color: #b52641;
+  color: azure;
+  font-size: 2em;
+  margin-top: 10px;
+  padding: 5px 10px;
+}
+
+#timeLimit {
+  background-color: #1cac23;
+  color: azure;
+  font-size: 1.5em;
+  margin-top: 10px;
+  padding: 5px 10px;
+}
+
+#status {
+  font-size: 1.2em;
+  margin-top: 8px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  display: inline-block;
+  min-width: 220px;
+}
+
+.status-info {
+  background: rgba(240, 240, 240, 0.9);
+  color: #333;
+  border: 1px solid #ccc;
+}
+
+.status-success {
+  background: rgba(196, 255, 184, 0.9);
+  color: #065f23;
+  border: 1px solid #3fae62;
+}
+
+.status-warning {
+  background: rgba(255, 241, 205, 0.9);
+  color: #8a5700;
+  border: 1px solid #d6b45b;
+}
+
+.status-error {
+  background: rgba(255, 189, 189, 0.9);
+  color: #8f0000;
+  border: 1px solid #d15353;
+}
+
+@keyframes pop {
+  0% {
+    bottom: -80px;
+  }
+  50% {
+    bottom: 10px;
+  }
+  100% {
+    bottom: 10px;
+  }
+}
+
+button {
+  padding: 10px 20px;
+  margin: 5px;
+  font-size: 16px;
+}
+
+@media (max-width: 900px) {
+  #game {
+    grid-template-columns: repeat(3, minmax(90px, 1fr));
+    gap: 10px;
+    max-width: min(480px, 90vw);
+  }
+
+  .hole {
+    width: 90px;
+    height: 90px;
+  }
+
+  .mole-img {
+    width: 72px;
+    height: 72px;
+    left: 9px;
+    bottom: -72px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+}
+
+@media (max-width: 600px) {
+  #game {
+    grid-template-columns: repeat(2, minmax(70px, 1fr));
+    gap: 8px;
+    max-width: min(320px, 90vw);
+  }
+
+  .hole {
+    width: 80px;
+    height: 80px;
+  }
+
+  .mole-img {
+    width: 64px;
+    height: 64px;
+    left: 8px;
+    bottom: -64px;
+  }
+
+  h1 {
+    font-size: 1.8em;
+  }
+  button {
+    padding: 10px 14px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 400px) {
+  #game {
+    grid-template-columns: repeat(2, minmax(65px, 1fr));
+    max-width: min(240px, 95vw);
+  }
+
+  .hole {
+    width: 65px;
+    height: 65px;
+  }
+
+  .mole-img {
+    width: 52px;
+    height: 52px;
+    left: 6px;
+    bottom: -52px;
+  }
+
+  h1 {
+    font-size: 1.6em;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px 0;
+    margin: 6px 0;
+  }
+  #status {
+    min-width: unset;
+    width: 90%;
+  }
+}
